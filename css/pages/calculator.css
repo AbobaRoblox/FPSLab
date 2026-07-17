@@ -1,0 +1,171 @@
+/* ========================================
+   FPSLab — Calculator Page
+   ======================================== */
+
+.calculator-page {
+  padding: var(--space-16) 0;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.calculator-header h1 {
+  margin-bottom: var(--space-4);
+}
+
+.calculator-header p {
+  font-size: var(--text-lg);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---- Form ---- */
+
+.calculator-form {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.form-section {
+  position: relative;
+  z-index: 2;
+  margin-bottom: var(--space-10);
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form-grid .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ---- Select with icon ---- */
+
+.select-with-icon .select-trigger {
+  padding-left: var(--space-10);
+}
+
+.select-with-icon .field-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Submit Area ---- */
+
+.calculator-submit {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+
+.calculator-submit .btn {
+  min-width: 280px;
+  padding: var(--space-5) var(--space-10);
+  font-size: var(--text-lg);
+  border-radius: var(--radius-lg);
+}
+
+.calculator-submit .btn-primary {
+  animation: glow 3s infinite;
+}
+
+.calculator-submit p {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* ---- System Summary ---- */
+
+.system-summary {
+  max-width: 900px;
+  margin: var(--space-8) auto 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: none;
+}
+
+.system-summary.visible {
+  display: block;
+  animation: fadeInUp 0.4s var(--ease-out);
+}
+
+.summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.summary-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 768px) {
+  .form-grid,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .calculator-submit .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
